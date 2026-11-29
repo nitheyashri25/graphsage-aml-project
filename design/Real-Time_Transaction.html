@@ -1,0 +1,567 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Real-Time Transaction — AML Sentinel</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="a45c583bf9cf7c9b===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'info': '#1D4ED8',
+        'on-info': '#FFFFFF',
+        'info-container': '#DBEAFE',
+        'on-info-container': '#1E3A8A',
+        'light-primary': '#002046',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1B365D',
+        'light-on-primary-container': '#87A0CD',
+        'light-secondary': '#565F70',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D7E0F5',
+        'light-on-secondary-container': '#5A6375',
+        'light-tertiary': '#321C00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#4F2F00',
+        'light-on-tertiary-container': '#C6965E',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF9FD',
+        'light-on-background': '#1A1B1E',
+        'light-surface': '#FAF9FD',
+        'light-surface-dim': '#DAD9DD',
+        'light-surface-bright': '#FAF9FD',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F4F3F7',
+        'light-surface-container': '#EFEDF1',
+        'light-surface-container-high': '#E9E7EB',
+        'light-surface-container-highest': '#E3E2E6',
+        'light-on-surface': '#1A1B1E',
+        'light-surface-variant': '#E0E2EC',
+        'light-on-surface-variant': '#44474E',
+        'light-outline': '#74777F',
+        'light-outline-variant': '#C4C6CF',
+        'light-inverse-surface': '#2F3033',
+        'light-inverse-on-surface': '#F1F0F4',
+        'light-inverse-primary': '#AEC7F7',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#AEC7F7',
+        'dark-on-primary': '#143057',
+        'dark-primary-container': '#1B365D',
+        'dark-on-primary-container': '#87A0CD',
+        'dark-secondary': '#BEC7DB',
+        'dark-on-secondary': '#283141',
+        'dark-secondary-container': '#3E4758',
+        'dark-on-secondary-container': '#ACB5CA',
+        'dark-tertiary': '#F1BD81',
+        'dark-on-tertiary': '#472A00',
+        'dark-tertiary-container': '#4F2F00',
+        'dark-on-tertiary-container': '#C6965E',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#121316',
+        'dark-on-background': '#E3E2E6',
+        'dark-surface': '#121316',
+        'dark-surface-dim': '#121316',
+        'dark-surface-bright': '#38393C',
+        'dark-surface-container-lowest': '#0D0E11',
+        'dark-surface-container-low': '#1A1B1E',
+        'dark-surface-container': '#1E2022',
+        'dark-surface-container-high': '#292A2D',
+        'dark-surface-container-highest': '#343538',
+        'dark-on-surface': '#E3E2E6',
+        'dark-surface-variant': '#44474E',
+        'dark-on-surface-variant': '#C4C6CF',
+        'dark-outline': '#8E9099',
+        'dark-outline-variant': '#44474E',
+        'dark-inverse-surface': '#E3E2E6',
+        'dark-inverse-on-surface': '#2F3033',
+        'dark-inverse-primary': '#465F88',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-lg': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@400;500;600&amp;family=Red+Hat+Text:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <div class="min-h-screen flex flex-col lg:flex-row">
+    <!-- Persistent Navigation Sidebar -->
+    <aside class="w-full lg:w-64 shrink-0 min-h-0 lg:min-h-screen bg-light-surface-container-lowest border-b lg:border-b-0 lg:border-r border-light-outline-variant flex flex-col justify-between p-gutter-md gap-gutter-lg">
+      <div class="flex flex-col gap-gutter-lg">
+        <!-- Brand Mark -->
+        <div class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs">
+          <div class="w-9 h-9 rounded bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined" aria-hidden="true">hub</span>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface leading-tight">AML Sentinel</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">GraphSAGE Monitor</span>
+          </div>
+        </div>
+
+        <!-- Primary Navigation -->
+        <nav aria-label="Dashboard sections" class="flex flex-col gap-gutter-xs">
+          <a href="#home" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined shrink-0" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg whitespace-nowrap">Home Dashboard</span>
+          </a>
+
+          <a href="#csv-upload" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined shrink-0" aria-hidden="true">upload_file</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg whitespace-nowrap">CSV Upload</span>
+          </a>
+
+          <a href="#real-time" aria-current="page" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded bg-light-secondary-container text-light-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined shrink-0" aria-hidden="true">bolt</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg whitespace-nowrap">Real-Time Transaction</span>
+          </a>
+
+          <a href="#graph" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined shrink-0" aria-hidden="true">account_tree</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg whitespace-nowrap">Graph Visualization</span>
+          </a>
+
+          <a href="#performance" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined shrink-0" aria-hidden="true">monitoring</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg whitespace-nowrap">Model Performance</span>
+          </a>
+
+          <a href="#alerts" class="flex items-center justify-between gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change ease-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined shrink-0" aria-hidden="true">notifications_active</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg whitespace-nowrap">Suspicious Alerts</span>
+            </span>
+            <!-- COMPONENT: badge-numeric -->
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center min-w-5 h-5 px-1.5 rounded-full bg-light-error text-light-on-error shrink-0">
+              <span data-design-text-token="label-sm" class="font-mono text-label-sm tabular-nums">12</span>
+            </span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Model Status Footer -->
+      <div class="bg-light-surface-container-low border border-light-outline-variant rounded-md p-gutter-sm flex flex-col gap-gutter-xs">
+        <div class="flex items-center gap-gutter-sm">
+          <!-- COMPONENT: badge-dot -->
+          <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="Live monitoring active" class="inline-block w-2.5 h-2.5 rounded-full bg-success shrink-0"></span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">GraphSAGE Active</span>
+        </div>
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">IBM AML HI-Small · Threshold 0.75</span>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Top Bar -->
+      <header class="bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-lg py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <!-- COMPONENT: typography-headline -->
+          <h1 data-component-id="typography-headline" data-component-type="typography" data-component-variant="headline" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Real-Time Transaction</h1>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+            Simulate live transfers, update account graph context, and score risk without retraining
+          </p>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <!-- COMPONENT: button-with-icon -->
+          <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined" aria-hidden="true">download</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg whitespace-nowrap">Download Report</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Workspace -->
+      <main class="p-gutter-lg flex flex-col gap-gutter-lg max-w-7xl w-full">
+        <!-- Row 1: Transaction Simulator Form (7 cols) + Live Prediction Result (5 cols) -->
+        <section aria-label="Live transaction simulator and inference result" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-md items-stretch">
+          <!-- Transaction Input Form -->
+          <article class="lg:col-span-7 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <header class="flex flex-col gap-gutter-xs">
+              <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Transaction Simulator</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Enter transfer details to update the directed graph and run GraphSAGE inference</p>
+            </header>
+
+            <form id="sim-form" class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="sender-account" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Sender Account</label>
+                <input id="sender-account" type="text" value="8001A4B2C" class="w-full rounded border-light-outline-variant bg-light-surface-container-lowest font-mono text-mono-md text-light-on-surface focus:border-light-primary focus:ring-light-primary">
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="receiver-account" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Receiver Account</label>
+                <input id="receiver-account" type="text" value="8093E71D2" class="w-full rounded border-light-outline-variant bg-light-surface-container-lowest font-mono text-mono-md text-light-on-surface focus:border-light-primary focus:ring-light-primary">
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="tx-amount" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Transaction Amount</label>
+                <input id="tx-amount" type="number" step="0.01" value="42500.00" class="w-full rounded border-light-outline-variant bg-light-surface-container-lowest font-mono text-mono-md text-light-on-surface tabular-nums focus:border-light-primary focus:ring-light-primary">
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="tx-currency" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Currency</label>
+                <select id="tx-currency" class="w-full rounded border-light-outline-variant bg-light-surface-container-lowest font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-light-primary">
+                  <option value="USD" selected>USD — US Dollar</option>
+                  <option value="EUR">EUR — Euro</option>
+                  <option value="GBP">GBP — British Pound</option>
+                  <option value="INR">INR — Indian Rupee</option>
+                </select>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs sm:col-span-2">
+                <label for="tx-format" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Payment Format</label>
+                <select id="tx-format" class="w-full rounded border-light-outline-variant bg-light-surface-container-lowest font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-light-primary">
+                  <option value="Wire" selected>Wire Transfer</option>
+                  <option value="ACH">ACH</option>
+                  <option value="Cheque">Cheque</option>
+                  <option value="Credit Card">Credit Card</option>
+                  <option value="Cash">Cash</option>
+                </select>
+              </div>
+
+              <div class="sm:col-span-2 pt-gutter-xs flex flex-wrap items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Logs transaction and prediction to MySQL</span>
+                <!-- COMPONENT: button-primary -->
+                <button id="submit-tx-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change">
+                  <span class="material-symbols-outlined" aria-hidden="true">send</span>
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg whitespace-nowrap">Submit Transaction</span>
+                </button>
+              </div>
+            </form>
+          </article>
+
+          <!-- Live Prediction & Alert Result Card -->
+          <article class="lg:col-span-5 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <header class="flex items-start justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs">
+                <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Inference Result</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Saved GraphSAGE model output</p>
+              </div>
+              <!-- COMPONENT: badge-error -->
+              <span id="result-badge" data-component-id="badge-error" data-component-type="badge" data-component-variant="error" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 rounded-full bg-light-error-container text-light-on-error-container whitespace-nowrap">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Suspicious</span>
+              </span>
+            </header>
+
+            <!-- Risk Score Display -->
+            <div class="bg-light-surface-container-low border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Suspiciousness Score</span>
+                <span id="result-score" data-design-text-token="display-lg" class="font-mono text-display-lg text-light-error tabular-nums">0.91</span>
+              </div>
+              <div class="w-full h-2.5 rounded-full bg-light-surface-container-high overflow-hidden">
+                <div id="result-bar" class="h-full w-11/12 rounded-full bg-light-error"></div>
+              </div>
+              <p id="result-alert" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-error-container">
+                Alert triggered: Score exceeds 0.75 threshold. Account requires investigation.
+              </p>
+            </div>
+
+            <!-- Graph Context Update -->
+            <div class="grid grid-cols-2 gap-gutter-sm pt-gutter-xs border-t border-light-outline-variant">
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Sender Out-Degree</span>
+                <span id="out-degree-val" data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">18 → 19</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Counterparties</span>
+                <span id="counterparties-val" data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">14 → 15</span>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- Row 2: Recent Simulated Transactions Table -->
+        <section aria-label="Recent simulated transactions" class="flex flex-col gap-gutter-sm">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Recent Simulated Transactions</h2>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Stored in MySQL Transactions &amp; Alerts tables</span>
+          </div>
+
+          <!-- COMPONENT: table-interactive -->
+          <div data-component-id="table-interactive" data-component-type="table" data-component-variant="interactive" class="w-full overflow-x-auto bg-light-surface-container-lowest border border-light-outline-variant rounded-md">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+                <tr>
+                  <th scope="col" aria-sort="descending" class="px-gutter-md py-gutter-sm text-light-primary">
+                    <span data-design-text-token="label-md" class="font-label text-label-md inline-flex items-center gap-gutter-xs whitespace-nowrap">Timestamp <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></span>
+                  </th>
+                  <th scope="col" aria-sort="none" class="px-gutter-md py-gutter-sm text-light-on-surface-variant">
+                    <span data-design-text-token="label-md" class="font-label text-label-md whitespace-nowrap">Sender</span>
+                  </th>
+                  <th scope="col" aria-sort="none" class="px-gutter-md py-gutter-sm text-light-on-surface-variant">
+                    <span data-design-text-token="label-md" class="font-label text-label-md whitespace-nowrap">Receiver</span>
+                  </th>
+                  <th scope="col" aria-sort="none" class="px-gutter-md py-gutter-sm text-light-on-surface-variant">
+                    <span data-design-text-token="label-md" class="font-label text-label-md whitespace-nowrap">Amount</span>
+                  </th>
+                  <th scope="col" aria-sort="none" class="px-gutter-md py-gutter-sm text-light-on-surface-variant">
+                    <span data-design-text-token="label-md" class="font-label text-label-md whitespace-nowrap">Format</span>
+                  </th>
+                  <th scope="col" aria-sort="none" class="px-gutter-md py-gutter-sm text-light-on-surface-variant">
+                    <span data-design-text-token="label-md" class="font-label text-label-md whitespace-nowrap">Risk Score</span>
+                  </th>
+                  <th scope="col" aria-sort="none" class="px-gutter-md py-gutter-sm text-light-on-surface-variant">
+                    <span data-design-text-token="label-md" class="font-label text-label-md whitespace-nowrap">Alert Status</span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody id="sim-history-body" class="divide-y divide-light-outline-variant">
+                <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+                  <td class="px-gutter-md py-gutter-sm">
+                    <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums whitespace-nowrap">2026-11-29 06:21</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-sm">
+                    <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">8001A4B2C</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-sm">
+                    <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">8093E71D2</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-sm">
+                    <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums whitespace-nowrap">$42,500.00 USD</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-sm">
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant whitespace-nowrap">Wire</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-sm">
+                    <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-error tabular-nums">0.91</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-sm">
+                    <!-- COMPONENT: badge-error -->
+                    <span data-component-id="badge-error" data-component-type="badge" data-component-variant="error" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 rounded-full bg-light-error-container text-light-on-error-container whitespace-nowrap">
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm">Alert Generated</span>
+                    </span>
+                  </td>
+                </tr>
+
+                <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+                  <td class="px-gutter-md py-gutter-sm">
+                    <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums whitespace-nowrap">2026-11-29 06:14</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-sm">
+                    <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">8031E09C7</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-sm">
+                    <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">8054A82B1</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-sm">
+                    <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums whitespace-nowrap">$1,180.00 USD</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-sm">
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant whitespace-nowrap">Credit Card</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-sm">
+                    <span data-design-text-token="mono-md" class="font-mono text-mono-md text-success tabular-nums">0.12</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-sm">
+                    <!-- COMPONENT: badge-success -->
+                    <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 rounded-full bg-success-container text-on-success-container whitespace-nowrap">
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm">Cleared</span>
+                    </span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const accountGraph = {
+        '8001A4B2C': { outDegree: 18, counterparties: new Set(['8093E71D2', '8049F12E0', '8012C98A1']) }
+      };
+
+      const submitBtn = document.getElementById('submit-tx-btn');
+      const senderInput = document.getElementById('sender-account');
+      const receiverInput = document.getElementById('receiver-account');
+      const amountInput = document.getElementById('tx-amount');
+      const currencySelect = document.getElementById('tx-currency');
+      const formatSelect = document.getElementById('tx-format');
+
+      const resultBadge = document.getElementById('result-badge');
+      const resultScore = document.getElementById('result-score');
+      const resultBar = document.getElementById('result-bar');
+      const resultAlert = document.getElementById('result-alert');
+      const outDegreeEl = document.getElementById('out-degree-val');
+      const counterpartiesEl = document.getElementById('counterparties-val');
+      const historyBody = document.getElementById('sim-history-body');
+
+      if (!submitBtn) return;
+
+      submitBtn.addEventListener('click', function () {
+        const sender = (senderInput.value || '').trim().toUpperCase();
+        const receiver = (receiverInput.value || '').trim().toUpperCase();
+        const amount = parseFloat(amountInput.value);
+        const currency = currencySelect.value;
+        const format = formatSelect.value;
+
+        if (!sender || !receiver || isNaN(amount) || amount <= 0 || sender === receiver) {
+          resultAlert.textContent = 'Validation error: Enter distinct sender/receiver accounts and a positive amount.';
+          return;
+        }
+
+        if (!accountGraph[sender]) {
+          accountGraph[sender] = { outDegree: 2, counterparties: new Set() };
+        }
+        const prevDegree = accountGraph[sender].outDegree;
+        const prevCounterparties = accountGraph[sender].counterparties.size;
+        accountGraph[sender].outDegree += 1;
+        accountGraph[sender].counterparties.add(receiver);
+        const newDegree = accountGraph[sender].outDegree;
+        const newCounterparties = accountGraph[sender].counterparties.size;
+
+        // Heuristic risk scoring for interactive prototype
+        let score = 0.14;
+        if (amount >= 25000) score += 0.42;
+        else if (amount >= 10000) score += 0.25;
+        else if (amount >= 5000) score += 0.12;
+
+        if (format === 'Wire' || format === 'Cash') score += 0.22;
+        else if (format === 'ACH') score += 0.12;
+
+        if (newDegree >= 10) score += 0.14;
+        score = Math.min(0.98, Math.max(0.05, score));
+        const scoreStr = score.toFixed(2);
+        const pct = Math.round(score * 100);
+
+        let statusText = 'Legitimate';
+        let rowBadgeText = 'Cleared';
+        let badgeClasses = 'inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 rounded-full bg-success-container text-on-success-container whitespace-nowrap';
+        let scoreColor = 'text-success';
+        let barColor = 'bg-success';
+        let alertMsg = 'Transaction cleared below 0.75 threshold. Logged to MySQL.';
+
+        if (score >= 0.75) {
+          statusText = 'Suspicious';
+          rowBadgeText = 'Alert Generated';
+          badgeClasses = 'inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 rounded-full bg-light-error-container text-light-on-error-container whitespace-nowrap';
+          scoreColor = 'text-light-error';
+          barColor = 'bg-light-error';
+          alertMsg = 'Alert triggered: Score exceeds 0.75 threshold. Account requires investigation.';
+        } else if (score >= 0.45) {
+          statusText = 'Requires Investigation';
+          rowBadgeText = 'Flagged';
+          badgeClasses = 'inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 rounded-full bg-warning-container text-on-warning-container whitespace-nowrap';
+          scoreColor = 'text-warning';
+          barColor = 'bg-warning';
+          alertMsg = 'Elevated risk detected (0.45–0.74). Queued for analyst review.';
+        }
+
+        resultBadge.className = badgeClasses;
+        resultBadge.innerHTML = '<span data-design-text-token="label-sm" class="font-label text-label-sm">' + statusText + '</span>';
+        resultScore.className = 'font-mono text-display-lg tabular-nums ' + scoreColor;
+        resultScore.textContent = scoreStr;
+        resultBar.className = 'h-full rounded-full ' + barColor;
+        resultBar.style.width = pct + '%';
+        resultAlert.textContent = alertMsg;
+        outDegreeEl.textContent = prevDegree + ' \u2192 ' + newDegree;
+        counterpartiesEl.textContent = prevCounterparties + ' \u2192 ' + newCounterparties;
+
+        const now = new Date();
+        const ts = now.getFullYear() + '-' +
+          String(now.getMonth() + 1).padStart(2, '0') + '-' +
+          String(now.getDate()).padStart(2, '0') + ' ' +
+          String(now.getHours()).padStart(2, '0') + ':' +
+          String(now.getMinutes()).padStart(2, '0');
+        const formattedAmt = '$' + amount.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' ' + currency;
+
+        const tr = document.createElement('tr');
+        tr.className = 'hover:bg-light-surface-container-low transition-colors duration-state-change';
+        tr.innerHTML =
+          '<td class="px-gutter-md py-gutter-sm"><span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums whitespace-nowrap">' + ts + '</span></td>' +
+          '<td class="px-gutter-md py-gutter-sm"><span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">' + sender + '</span></td>' +
+          '<td class="px-gutter-md py-gutter-sm"><span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">' + receiver + '</span></td>' +
+          '<td class="px-gutter-md py-gutter-sm"><span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums whitespace-nowrap">' + formattedAmt + '</span></td>' +
+          '<td class="px-gutter-md py-gutter-sm"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant whitespace-nowrap">' + format + '</span></td>' +
+          '<td class="px-gutter-md py-gutter-sm"><span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums ' + scoreColor + '">' + scoreStr + '</span></td>' +
+          '<td class="px-gutter-md py-gutter-sm"><span role="status" class="' + badgeClasses + '"><span data-design-text-token="label-sm" class="font-label text-label-sm">' + rowBadgeText + '</span></span></td>';
+
+        historyBody.insertBefore(tr, historyBody.firstChild);
+      });
+    })();
+  </script>
+
+
+</body></html>
